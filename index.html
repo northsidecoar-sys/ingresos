@@ -392,6 +392,59 @@
     catch(e) { toast('Error al eliminar'); }
   };
 
+  // ── SEED: carga los datos históricos de junio 2026 una sola vez ──
+  async function seedJunio2026() {
+    const flagRef = ref(db, 'finanzas/2026/5/_seeded');
+    const snap = await new Promise(res => onValue(flagRef, res, { onlyOnce: true }));
+    if (snap.val()) return; // ya fue cargado
+
+    const ingresos = [
+      { desc: 'Venta de joggin marron', cat: 'Venta', monto: 40000 },
+      { desc: 'Venta jean oxide', cat: 'Venta', monto: 80000 },
+      { desc: 'Venta campera negra benicio', cat: 'Venta', monto: 70000 },
+      { desc: 'Venta campera verde mirta', cat: 'Venta', monto: 70000 },
+      { desc: 'Venta joggin gris topo flo', cat: 'Venta', monto: 40000 },
+      { desc: 'Joggin negro talle S', cat: 'Venta', monto: 40000 },
+      { desc: 'Joggin negro talle S', cat: 'Venta', monto: 40000 },
+      { desc: 'Buzo negro talle XL juanca', cat: 'Venta', monto: 45000 },
+      { desc: 'Buzo negro jere talle M', cat: 'Venta', monto: 45000 },
+      { desc: 'Buzo negro tobi talle XL', cat: 'Venta', monto: 45000 },
+      { desc: 'Buzo talle M negro mati', cat: 'Venta', monto: 50000 },
+    ];
+
+    const gastos = [
+      { desc: 'Pantalon oxide talle S benicio', cat: 'Insumos', monto: 29000 },
+      { desc: 'Buzo boxi negro XL', cat: 'Insumos', monto: 29000 },
+      { desc: 'Buzo boxi negro XL', cat: 'Insumos', monto: 29000 },
+      { desc: 'Buzo boxi negro XL', cat: 'Insumos', monto: 29000 },
+      { desc: 'Buzo boxi negro M', cat: 'Insumos', monto: 29000 },
+      { desc: 'Buzo boxi negro M', cat: 'Insumos', monto: 29000 },
+      { desc: 'Buzo boxi negro M', cat: 'Insumos', monto: 29000 },
+      { desc: 'Campera negro S', cat: 'Insumos', monto: 33000 },
+      { desc: 'Campera negro L', cat: 'Insumos', monto: 33000 },
+      { desc: 'Joggin baggy topo M', cat: 'Insumos', monto: 24000 },
+      { desc: 'Joggin baggy negro S', cat: 'Insumos', monto: 24000 },
+      { desc: 'Joggin baggy negro S', cat: 'Insumos', monto: 24000 },
+      { desc: 'Compra dominio northside', cat: 'Plataformas', monto: 8500 },
+      { desc: 'Extras', cat: 'Otros', monto: 42000 },
+      { desc: 'Buzo boxi gris M', cat: 'Insumos', monto: 29000 },
+      { desc: 'Buzo Boxi Negro M', cat: 'Insumos', monto: 29000 },
+      { desc: 'Buzo Boxi Negro M', cat: 'Insumos', monto: 29000 },
+      { desc: 'Buzo Boxi Negro M', cat: 'Insumos', monto: 29000 },
+      { desc: 'JOGGIN BAGGY Topo M', cat: 'Insumos', monto: 24000 },
+      { desc: 'Buzo Boxi Negro XL', cat: 'Insumos', monto: 29000 },
+      { desc: 'Campera Verde S', cat: 'Insumos', monto: 33000 },
+      { desc: 'Joggin Baggy Bordo S', cat: 'Insumos', monto: 24000 },
+    ];
+
+    const { set } = await import("https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js");
+    for (const item of ingresos) await push(ref(db, 'finanzas/2026/5/ingresos'), item);
+    for (const item of gastos) await push(ref(db, 'finanzas/2026/5/gastos'), item);
+    await set(flagRef, true);
+    toast('Datos históricos cargados ✓');
+  }
+
+  seedJunio2026();
   subscribe();
 </script>
 </body>
