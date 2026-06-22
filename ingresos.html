@@ -15,10 +15,23 @@
       --muted: #5a5a5a;
       --danger: #c0392b;
       --success: #27ae60;
-      --font-display: 'Helvetica Neue', Arial, sans-serif;
+      --font: 'Helvetica Neue', Arial, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { background: var(--black); color: var(--beige); font-family: var(--font-display); min-height: 100vh; }
+    body { background: var(--black); color: var(--beige); font-family: var(--font); min-height: 100vh; }
+
+    /* LOADER */
+    #loader { position: fixed; inset: 0; background: var(--black); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; z-index: 999; }
+    .loader-dots { display: flex; gap: 8px; }
+    .loader-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; animation: pulse 1s infinite; }
+    .loader-dot:nth-child(2) { animation-delay: 0.2s; }
+    .loader-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes pulse { 0%,100%{opacity:.2;transform:scale(.8)}50%{opacity:1;transform:scale(1)} }
+    .loader-text { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+
+    /* TOAST */
+    #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--surface2); border: 1px solid var(--gold); color: var(--beige); padding: 10px 20px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 100; white-space: nowrap; }
+    #toast.show { opacity: 1; }
 
     /* HEADER */
     header { display: flex; align-items: center; justify-content: space-between; padding: 20px 32px; border-bottom: 1px solid #2a2a2a; }
@@ -28,16 +41,6 @@
     .logo-name { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
     .header-title { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
 
-    /* LOADER */
-    #loader { position: fixed; inset: 0; background: var(--black); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; z-index: 999; }
-    .loader-dot { width: 8px; height: 8px; background: var(--gold); border-radius: 50%; animation: pulse 1s infinite; }
-    .loader-dots { display: flex; gap: 8px; }
-    .loader-dot:nth-child(2) { animation-delay: 0.2s; }
-    .loader-dot:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes pulse { 0%,100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1); } }
-    .loader-text { font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
-
-    /* MAIN */
     main { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
 
     /* MONTH NAV */
@@ -51,60 +54,48 @@
     .card { background: var(--surface); border: 1px solid #2a2a2a; padding: 18px 20px; }
     .card.highlight { border-color: var(--gold); }
     .card-label { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
-    .card-value { font-size: 22px; font-weight: 700; }
-    .card-value.gold { color: var(--gold); }
-    .card-value.danger { color: var(--danger); }
-    .card-value.success { color: var(--success); }
-    .card-value.neutral { color: var(--beige); }
-    .card-value.balance-pos { color: var(--success); }
-    .card-value.balance-neg { color: var(--danger); }
+    .card-value { font-size: 20px; font-weight: 700; }
+    .success { color: var(--success); }
+    .danger { color: var(--danger); }
+    .neutral { color: var(--beige); }
 
     /* TWO COL */
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
     .panel { background: var(--surface); border: 1px solid #2a2a2a; padding: 24px; }
     .panel h2 { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 16px; }
-    .panel h2.income-title { color: var(--success); }
-    .panel h2.expense-title { color: var(--danger); }
 
     /* FORMS */
     .add-row { display: flex; flex-direction: column; gap: 10px; }
     .add-row-inline { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .field label { display: block; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
-    .field input, .field select { width: 100%; background: var(--black); border: 1px solid #333; color: var(--beige); padding: 10px 12px; font-size: 14px; font-family: var(--font-display); outline: none; transition: border-color 0.15s; }
+    .field input, .field select { width: 100%; background: var(--black); border: 1px solid #333; color: var(--beige); padding: 10px 12px; font-size: 14px; font-family: var(--font); outline: none; transition: border-color 0.15s; }
     .field input:focus, .field select:focus { border-color: var(--gold); }
     .field select option { background: var(--black); }
     .btn-add { border: none; padding: 10px 18px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: opacity 0.15s; height: 42px; width: 100%; }
-    .btn-add.income { background: var(--success); color: #fff; }
-    .btn-add.expense { background: var(--danger); color: #fff; }
     .btn-add:hover { opacity: 0.85; }
     .btn-add:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-income { background: var(--success); color: #fff; }
+    .btn-expense { background: var(--danger); color: #fff; }
 
     /* MINI LIST */
     .mini-list { margin-top: 16px; border-top: 1px solid #222; max-height: 240px; overflow-y: auto; }
-    .mini-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #1e1e1e; font-size: 13px; gap: 8px; }
+    .mini-item { display: flex; align-items: center; gap: 8px; padding: 10px 0; border-bottom: 1px solid #1e1e1e; font-size: 13px; }
     .mini-item-left { flex: 1; min-width: 0; }
     .mini-desc { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .mini-cat { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 2px; }
     .mini-amount { font-weight: 700; white-space: nowrap; }
-    .mini-amount.income { color: var(--success); }
-    .mini-amount.expense { color: var(--danger); }
     .btn-del { background: none; border: none; color: #333; cursor: pointer; font-size: 14px; padding: 0 2px; transition: color 0.15s; flex-shrink: 0; }
     .btn-del:hover { color: var(--danger); }
     .empty-mini { text-align: center; color: var(--muted); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 24px 0; }
 
     /* BAR CHART */
-    .chart-section { margin-top: 8px; }
     .chart-section h2 { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
     .bar-chart { display: flex; flex-direction: column; gap: 12px; }
     .bar-row { display: grid; grid-template-columns: 110px 1fr 100px; align-items: center; gap: 12px; }
-    .bar-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-align: right; }
+    .bar-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-align: right; }
     .bar-track { background: #1e1e1e; height: 8px; }
-    .bar-fill { height: 100%; transition: width 0.4s ease; background: var(--danger); }
-    .bar-amount { font-size: 12px; font-weight: 600; text-align: right; color: var(--danger); }
-
-    /* TOAST */
-    #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: var(--surface2); border: 1px solid var(--gold); color: var(--beige); padding: 10px 20px; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0; transition: opacity 0.3s; pointer-events: none; z-index: 100; }
-    #toast.show { opacity: 1; }
+    .bar-fill { height: 100%; background: var(--danger); transition: width 0.4s ease; }
+    .bar-amount { font-size: 12px; font-weight: 600; color: var(--danger); text-align: right; }
 
     @media (max-width: 700px) {
       .summary { grid-template-columns: 1fr 1fr; }
@@ -123,7 +114,7 @@
     <div class="loader-dot"></div>
     <div class="loader-dot"></div>
   </div>
-  <div class="loader-text">Conectando con Firebase...</div>
+  <div class="loader-text">Conectando...</div>
 </div>
 
 <div id="toast"></div>
@@ -146,29 +137,30 @@
   <div class="summary">
     <div class="card">
       <div class="card-label">Ingresos</div>
-      <div class="card-value success" id="totalIngresos">$0</div>
+      <div class="card-value success" id="sumIngresos">$0</div>
     </div>
     <div class="card">
       <div class="card-label">Gastos</div>
-      <div class="card-value danger" id="totalGastos">$0</div>
+      <div class="card-value danger" id="sumGastos">$0</div>
     </div>
     <div class="card highlight">
       <div class="card-label">Balance Neto</div>
-      <div class="card-value" id="balanceNeto">$0</div>
+      <div class="card-value" id="sumBalance">$0</div>
     </div>
     <div class="card">
       <div class="card-label">Cant. Ingresos</div>
-      <div class="card-value neutral" id="totalIngresosN">0</div>
+      <div class="card-value neutral" id="cntIngresos">0</div>
     </div>
     <div class="card">
       <div class="card-label">Cant. Gastos</div>
-      <div class="card-value neutral" id="totalGastosN">0</div>
+      <div class="card-value neutral" id="cntGastos">0</div>
     </div>
   </div>
 
   <div class="two-col">
+    <!-- INGRESOS -->
     <div class="panel">
-      <h2 class="income-title">+ Ingresos</h2>
+      <h2 style="color:var(--success)">+ Ingresos</h2>
       <div class="add-row">
         <div class="field">
           <label>Descripción</label>
@@ -188,13 +180,14 @@
             <input type="number" id="inMonto" placeholder="0" min="0" />
           </div>
         </div>
-        <button class="btn-add income" id="btnIngreso" onclick="agregarIngreso()">+ Agregar Ingreso</button>
+        <button class="btn-add btn-income" id="btnI" onclick="agregarIngreso()">+ Agregar Ingreso</button>
       </div>
       <div class="mini-list" id="listIngresos"><div class="empty-mini">Cargando...</div></div>
     </div>
 
+    <!-- GASTOS -->
     <div class="panel">
-      <h2 class="expense-title">− Gastos</h2>
+      <h2 style="color:var(--danger)">− Gastos</h2>
       <div class="add-row">
         <div class="field">
           <label>Descripción</label>
@@ -216,7 +209,7 @@
             <input type="number" id="gasMonto" placeholder="0" min="0" />
           </div>
         </div>
-        <button class="btn-add expense" id="btnGasto" onclick="agregarGasto()">+ Agregar Gasto</button>
+        <button class="btn-add btn-expense" id="btnG" onclick="agregarGasto()">+ Agregar Gasto</button>
       </div>
       <div class="mini-list" id="listGastos"><div class="empty-mini">Cargando...</div></div>
     </div>
@@ -224,38 +217,34 @@
 
   <div class="panel chart-section">
     <h2>Gastos por Categoría</h2>
-    <div class="bar-chart" id="barChart"></div>
+    <div class="bar-chart" id="barChart"><div style="color:var(--muted);font-size:11px;letter-spacing:0.1em;text-transform:uppercase">Sin datos</div></div>
   </div>
 </main>
 
 <script type="module">
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
-  import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot, query, where, orderBy } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+  import { getDatabase, ref, push, remove, onValue } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js";
 
-  const firebaseConfig = {
+  const app = initializeApp({
     apiKey: "AIzaSyBIfJ4Zni6Ck95PiVzExGFoMoyRu-B_VGE",
     authDomain: "ingresos-7ae84.firebaseapp.com",
     projectId: "ingresos-7ae84",
     storageBucket: "ingresos-7ae84.firebasestorage.app",
     messagingSenderId: "943460351238",
-    appId: "1:943460351238:web:ef5050a535530aaa917287"
-  };
+    appId: "1:943460351238:web:ef5050a535530aaa917287",
+    databaseURL: "https://ingresos-7ae84-default-rtdb.firebaseio.com"
+  });
 
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-
+  const db = getDatabase(app);
   const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   const CAT_GASTOS = ['Insumos','Envios','Marketing','Plataformas','Otros'];
 
-  let currentDate = new Date();
-  let currentYear = currentDate.getFullYear();
-  let currentMonth = currentDate.getMonth();
+  let year = new Date().getFullYear();
+  let month = new Date().getMonth();
+  let ingresosData = {}, gastosData = {};
   let unsubI = null, unsubG = null;
-  let ingresosData = [], gastosData = [];
 
-  function formatARS(n) {
-    return '$' + Math.round(n).toLocaleString('es-AR');
-  }
+  const fmt = n => '$' + Math.round(n).toLocaleString('es-AR');
 
   function toast(msg) {
     const t = document.getElementById('toast');
@@ -265,97 +254,99 @@
   }
 
   function updateSummary() {
-    const totalG = gastosData.reduce((s, g) => s + g.monto, 0);
-    const totalI = ingresosData.reduce((s, i) => s + i.monto, 0);
-    const balance = totalI - totalG;
-    document.getElementById('totalGastos').textContent = formatARS(totalG);
-    document.getElementById('totalIngresos').textContent = formatARS(totalI);
-    document.getElementById('totalGastosN').textContent = gastosData.length;
-    document.getElementById('totalIngresosN').textContent = ingresosData.length;
-    const balEl = document.getElementById('balanceNeto');
-    balEl.textContent = (balance < 0 ? '-' : '') + formatARS(Math.abs(balance));
-    balEl.className = 'card-value ' + (balance >= 0 ? 'balance-pos' : 'balance-neg');
+    const arrI = Object.values(ingresosData);
+    const arrG = Object.values(gastosData);
+    const totalI = arrI.reduce((s,x) => s + x.monto, 0);
+    const totalG = arrG.reduce((s,x) => s + x.monto, 0);
+    const bal = totalI - totalG;
+    document.getElementById('sumIngresos').textContent = fmt(totalI);
+    document.getElementById('sumGastos').textContent = fmt(totalG);
+    document.getElementById('cntIngresos').textContent = arrI.length;
+    document.getElementById('cntGastos').textContent = arrG.length;
+    const balEl = document.getElementById('sumBalance');
+    balEl.textContent = (bal < 0 ? '-' : '') + fmt(Math.abs(bal));
+    balEl.className = 'card-value ' + (bal >= 0 ? 'success' : 'danger');
   }
 
   function renderIngresos() {
+    const arr = Object.entries(ingresosData).reverse();
     const el = document.getElementById('listIngresos');
-    if (ingresosData.length === 0) {
-      el.innerHTML = '<div class="empty-mini">Sin ingresos este mes</div>';
-    } else {
-      el.innerHTML = ingresosData.map(item => `
-        <div class="mini-item">
-          <div class="mini-item-left">
-            <div class="mini-desc">${item.desc}</div>
-            <div class="mini-cat">${item.cat}</div>
-          </div>
-          <div class="mini-amount income">${formatARS(item.monto)}</div>
-          <button class="btn-del" onclick="window._delI('${item.id}')">✕</button>
-        </div>
-      `).join('');
-    }
+    el.innerHTML = arr.length === 0
+      ? '<div class="empty-mini">Sin ingresos este mes</div>'
+      : arr.map(([id, item]) => `
+          <div class="mini-item">
+            <div class="mini-item-left">
+              <div class="mini-desc">${item.desc}</div>
+              <div class="mini-cat">${item.cat}</div>
+            </div>
+            <div class="mini-amount success">${fmt(item.monto)}</div>
+            <button class="btn-del" onclick="window._delI('${id}')">✕</button>
+          </div>`).join('');
     updateSummary();
   }
 
   function renderGastos() {
+    const arr = Object.entries(gastosData).reverse();
     const el = document.getElementById('listGastos');
-    if (gastosData.length === 0) {
-      el.innerHTML = '<div class="empty-mini">Sin gastos este mes</div>';
-    } else {
-      el.innerHTML = gastosData.map(item => `
-        <div class="mini-item">
-          <div class="mini-item-left">
-            <div class="mini-desc">${item.desc}</div>
-            <div class="mini-cat">${item.cat}</div>
-          </div>
-          <div class="mini-amount expense">${formatARS(item.monto)}</div>
-          <button class="btn-del" onclick="window._delG('${item.id}')">✕</button>
-        </div>
-      `).join('');
-    }
+    el.innerHTML = arr.length === 0
+      ? '<div class="empty-mini">Sin gastos este mes</div>'
+      : arr.map(([id, item]) => `
+          <div class="mini-item">
+            <div class="mini-item-left">
+              <div class="mini-desc">${item.desc}</div>
+              <div class="mini-cat">${item.cat}</div>
+            </div>
+            <div class="mini-amount danger">${fmt(item.monto)}</div>
+            <button class="btn-del" onclick="window._delG('${id}')">✕</button>
+          </div>`).join('');
+
     // Bar chart
     const catTotals = {};
     CAT_GASTOS.forEach(c => catTotals[c] = 0);
-    gastosData.forEach(g => { catTotals[g.cat] = (catTotals[g.cat] || 0) + g.monto; });
-    const maxCat = Math.max(...Object.values(catTotals), 1);
+    Object.values(gastosData).forEach(g => { catTotals[g.cat] = (catTotals[g.cat]||0) + g.monto; });
+    const max = Math.max(...Object.values(catTotals), 1);
     const active = CAT_GASTOS.filter(c => catTotals[c] > 0);
     const barChart = document.getElementById('barChart');
-    if (active.length === 0) {
-      barChart.innerHTML = `<div style="color:var(--muted);font-size:11px;letter-spacing:0.1em;text-transform:uppercase">Sin datos</div>`;
-    } else {
-      barChart.innerHTML = active.map(c => `
-        <div class="bar-row">
-          <div class="bar-label">${c}</div>
-          <div class="bar-track"><div class="bar-fill" style="width:${(catTotals[c]/maxCat*100).toFixed(1)}%"></div></div>
-          <div class="bar-amount">${formatARS(catTotals[c])}</div>
-        </div>
-      `).join('');
-    }
+    barChart.innerHTML = active.length === 0
+      ? '<div style="color:var(--muted);font-size:11px;letter-spacing:0.1em;text-transform:uppercase">Sin datos</div>'
+      : active.map(c => `
+          <div class="bar-row">
+            <div class="bar-label">${c}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${(catTotals[c]/max*100).toFixed(1)}%"></div></div>
+            <div class="bar-amount">${fmt(catTotals[c])}</div>
+          </div>`).join('');
+
     updateSummary();
   }
 
   function subscribe() {
-    document.getElementById('monthLabel').textContent = `${MESES[currentMonth]} ${currentYear}`;
+    document.getElementById('monthLabel').textContent = `${MESES[month]} ${year}`;
+    ingresosData = {}; gastosData = {};
+    renderIngresos(); renderGastos();
+
     if (unsubI) unsubI();
     if (unsubG) unsubG();
 
-    const qI = query(collection(db, 'ingresos'), where('year','==',currentYear), where('month','==',currentMonth), orderBy('createdAt','desc'));
-    unsubI = onSnapshot(qI, snap => {
-      ingresosData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    const pathI = ref(db, `finanzas/${year}/${month}/ingresos`);
+    const pathG = ref(db, `finanzas/${year}/${month}/gastos`);
+
+    unsubI = onValue(pathI, snap => {
+      ingresosData = snap.val() || {};
       renderIngresos();
+      document.getElementById('loader').style.display = 'none';
     });
 
-    const qG = query(collection(db, 'gastos'), where('year','==',currentYear), where('month','==',currentMonth), orderBy('createdAt','desc'));
-    unsubG = onSnapshot(qG, snap => {
-      gastosData = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    unsubG = onValue(pathG, snap => {
+      gastosData = snap.val() || {};
       renderGastos();
       document.getElementById('loader').style.display = 'none';
     });
   }
 
   window.changeMonth = function(dir) {
-    currentMonth += dir;
-    if (currentMonth > 11) { currentMonth = 0; currentYear++; }
-    if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+    month += dir;
+    if (month > 11) { month = 0; year++; }
+    if (month < 0) { month = 11; year--; }
     subscribe();
   };
 
@@ -364,10 +355,10 @@
     const cat = document.getElementById('inCat').value;
     const monto = parseFloat(document.getElementById('inMonto').value);
     if (!desc || isNaN(monto) || monto <= 0) { document.getElementById('inDesc').focus(); return; }
-    const btn = document.getElementById('btnIngreso');
+    const btn = document.getElementById('btnI');
     btn.disabled = true;
     try {
-      await addDoc(collection(db, 'ingresos'), { desc, cat, monto, year: currentYear, month: currentMonth, createdAt: Date.now() });
+      await push(ref(db, `finanzas/${year}/${month}/ingresos`), { desc, cat, monto });
       document.getElementById('inDesc').value = '';
       document.getElementById('inMonto').value = '';
       toast('Ingreso guardado ✓');
@@ -380,10 +371,10 @@
     const cat = document.getElementById('gasCat').value;
     const monto = parseFloat(document.getElementById('gasMonto').value);
     if (!desc || isNaN(monto) || monto <= 0) { document.getElementById('gasDesc').focus(); return; }
-    const btn = document.getElementById('btnGasto');
+    const btn = document.getElementById('btnG');
     btn.disabled = true;
     try {
-      await addDoc(collection(db, 'gastos'), { desc, cat, monto, year: currentYear, month: currentMonth, createdAt: Date.now( ) });
+      await push(ref(db, `finanzas/${year}/${month}/gastos`), { desc, cat, monto });
       document.getElementById('gasDesc').value = '';
       document.getElementById('gasMonto').value = '';
       toast('Gasto guardado ✓');
@@ -392,11 +383,13 @@
   };
 
   window._delI = async function(id) {
-    try { await deleteDoc(doc(db, 'ingresos', id)); toast('Eliminado'); } catch(e) { toast('Error al eliminar'); }
+    try { await remove(ref(db, `finanzas/${year}/${month}/ingresos/${id}`)); toast('Eliminado'); }
+    catch(e) { toast('Error al eliminar'); }
   };
 
   window._delG = async function(id) {
-    try { await deleteDoc(doc(db, 'gastos', id)); toast('Eliminado'); } catch(e) { toast('Error al eliminar'); }
+    try { await remove(ref(db, `finanzas/${year}/${month}/gastos/${id}`)); toast('Eliminado'); }
+    catch(e) { toast('Error al eliminar'); }
   };
 
   subscribe();
