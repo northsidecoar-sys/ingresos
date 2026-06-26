@@ -7,15 +7,9 @@
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230e0e0e'/><rect x='8' y='8' width='84' height='84' fill='none' stroke='%23c9a84c' stroke-width='4'/><text x='50' y='68' font-family='Arial Black,Arial' font-weight='900' font-size='52' text-anchor='middle' fill='%23f0ebe2'>$</text></svg>" />
   <style>
     :root {
-      --black: #0e0e0e;
-      --beige: #f0ebe2;
-      --gold: #c9a84c;
-      --surface: #1a1a1a;
-      --surface2: #242424;
-      --muted: #5a5a5a;
-      --danger: #c0392b;
-      --success: #27ae60;
-      --font: 'Helvetica Neue', Arial, sans-serif;
+      --black: #0e0e0e; --beige: #f0ebe2; --gold: #c9a84c;
+      --surface: #1a1a1a; --surface2: #242424; --muted: #5a5a5a;
+      --danger: #c0392b; --success: #27ae60; --font: 'Helvetica Neue', Arial, sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: var(--black); color: var(--beige); font-family: var(--font); min-height: 100vh; }
@@ -39,7 +33,14 @@
     .logo-mark { width: 36px; height: 36px; background: var(--black); border: 1.5px solid var(--gold); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 900; letter-spacing: -1px; color: var(--beige); }
     .logo-mark span.s { color: var(--gold); }
     .logo-name { font-size: 11px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
-    .header-title { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+
+    /* TABS */
+    .tabs { display: flex; border-bottom: 1px solid #2a2a2a; padding: 0 32px; }
+    .tab-btn { background: none; border: none; color: var(--muted); font-family: var(--font); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding: 16px 20px; cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.15s; margin-bottom: -1px; }
+    .tab-btn:hover { color: var(--beige); }
+    .tab-btn.active { color: var(--gold); border-bottom-color: var(--gold); }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
 
     main { max-width: 960px; margin: 0 auto; padding: 40px 24px 80px; }
 
@@ -49,15 +50,19 @@
     .month-nav button:hover { border-color: var(--gold); color: var(--gold); }
     .month-label { font-size: 22px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; min-width: 220px; }
 
-    /* SUMMARY */
+    /* CARDS */
     .summary { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 40px; }
+    .summary-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 32px; }
     .card { background: var(--surface); border: 1px solid #2a2a2a; padding: 18px 20px; }
     .card.highlight { border-color: var(--gold); }
+    .card.highlight-big { border-color: var(--gold); padding: 24px; }
     .card-label { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
     .card-value { font-size: 20px; font-weight: 700; }
+    .card-value.big { font-size: 32px; }
     .success { color: var(--success); }
     .danger { color: var(--danger); }
     .neutral { color: var(--beige); }
+    .gold-text { color: var(--gold); }
 
     /* TWO COL */
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px; }
@@ -91,18 +96,39 @@
     /* BAR CHART */
     .chart-section h2 { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
     .bar-chart { display: flex; flex-direction: column; gap: 12px; }
-    .bar-row { display: grid; grid-template-columns: 110px 1fr 100px; align-items: center; gap: 12px; }
+    .bar-row { display: grid; grid-template-columns: 130px 1fr 110px; align-items: center; gap: 12px; }
     .bar-label { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); text-align: right; }
     .bar-track { background: #1e1e1e; height: 8px; }
-    .bar-fill { height: 100%; background: var(--danger); transition: width 0.4s ease; }
-    .bar-amount { font-size: 12px; font-weight: 600; color: var(--danger); text-align: right; }
+    .bar-fill-danger { height: 100%; background: var(--danger); transition: width 0.4s ease; }
+    .bar-fill-success { height: 100%; background: var(--success); transition: width 0.4s ease; }
+    .bar-amount-danger { font-size: 12px; font-weight: 600; color: var(--danger); text-align: right; }
+    .bar-amount-success { font-size: 12px; font-weight: 600; color: var(--success); text-align: right; }
+
+    /* HISTORIAL TABLE */
+    .hist-section { margin-top: 0; }
+    .hist-section h2 { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+    .hist-table { width: 100%; border-collapse: collapse; }
+    .hist-table thead th { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); text-align: left; padding: 10px 14px; border-bottom: 1px solid #2a2a2a; }
+    .hist-table thead th:not(:first-child) { text-align: right; }
+    .hist-table tbody tr { border-bottom: 1px solid #1a1a1a; transition: background 0.1s; }
+    .hist-table tbody tr:hover { background: var(--surface2); }
+    .hist-table tbody td { padding: 14px; font-size: 14px; }
+    .hist-table tbody td:not(:first-child) { text-align: right; font-weight: 600; }
+    .hist-table tfoot td { padding: 14px; font-size: 13px; font-weight: 700; border-top: 1px solid var(--gold); }
+    .hist-table tfoot td:not(:first-child) { text-align: right; }
+    .month-name { font-weight: 600; letter-spacing: 0.05em; }
+    .balance-pos { color: var(--success); }
+    .balance-neg { color: var(--danger); }
 
     @media (max-width: 700px) {
       .summary { grid-template-columns: 1fr 1fr; }
+      .summary-3 { grid-template-columns: 1fr 1fr; }
       .two-col { grid-template-columns: 1fr; }
       header { padding: 16px; }
+      .tabs { padding: 0 16px; }
       .month-label { font-size: 17px; min-width: 0; }
       .bar-row { grid-template-columns: 80px 1fr 80px; }
+      .hist-table { font-size: 12px; }
     }
   </style>
 </head>
@@ -110,9 +136,7 @@
 
 <div id="loader">
   <div class="loader-dots">
-    <div class="loader-dot"></div>
-    <div class="loader-dot"></div>
-    <div class="loader-dot"></div>
+    <div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div>
   </div>
   <div class="loader-text">Conectando...</div>
 </div>
@@ -124,106 +148,119 @@
     <div class="logo-mark">N<span class="s">S</span></div>
     <span class="logo-name">Northside</span>
   </div>
-  <span class="header-title">Finanzas por Mes</span>
 </header>
 
-<main>
-  <div class="month-nav">
-    <button onclick="changeMonth(-1)">&#8592;</button>
-    <div class="month-label" id="monthLabel"></div>
-    <button onclick="changeMonth(1)">&#8594;</button>
-  </div>
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="switchTab('mes')">Por Mes</button>
+  <button class="tab-btn" onclick="switchTab('historial')">Resumen General</button>
+</div>
 
-  <div class="summary">
-    <div class="card">
-      <div class="card-label">Ingresos</div>
-      <div class="card-value success" id="sumIngresos">$0</div>
+<!-- TAB: POR MES -->
+<div id="tab-mes" class="tab-content active">
+  <main>
+    <div class="month-nav">
+      <button onclick="changeMonth(-1)">&#8592;</button>
+      <div class="month-label" id="monthLabel"></div>
+      <button onclick="changeMonth(1)">&#8594;</button>
     </div>
-    <div class="card">
-      <div class="card-label">Gastos</div>
-      <div class="card-value danger" id="sumGastos">$0</div>
-    </div>
-    <div class="card highlight">
-      <div class="card-label">Balance Neto</div>
-      <div class="card-value" id="sumBalance">$0</div>
-    </div>
-    <div class="card">
-      <div class="card-label">Cant. Ingresos</div>
-      <div class="card-value neutral" id="cntIngresos">0</div>
-    </div>
-    <div class="card">
-      <div class="card-label">Cant. Gastos</div>
-      <div class="card-value neutral" id="cntGastos">0</div>
-    </div>
-  </div>
 
-  <div class="two-col">
-    <!-- INGRESOS -->
-    <div class="panel">
-      <h2 style="color:var(--success)">+ Ingresos</h2>
-      <div class="add-row">
-        <div class="field">
-          <label>Descripción</label>
-          <input type="text" id="inDesc" placeholder="Ej: Venta 3 remeras" />
-        </div>
-        <div class="add-row-inline">
-          <div class="field">
-            <label>Categoría</label>
-            <select id="inCat">
-              <option>Venta</option>
-              <option>Transferencia</option>
-              <option>Otro</option>
-            </select>
+    <div class="summary">
+      <div class="card"><div class="card-label">Ingresos</div><div class="card-value success" id="sumIngresos">$0</div></div>
+      <div class="card"><div class="card-label">Gastos</div><div class="card-value danger" id="sumGastos">$0</div></div>
+      <div class="card highlight"><div class="card-label">Balance Neto</div><div class="card-value" id="sumBalance">$0</div></div>
+      <div class="card"><div class="card-label">Cant. Ingresos</div><div class="card-value neutral" id="cntIngresos">0</div></div>
+      <div class="card"><div class="card-label">Cant. Gastos</div><div class="card-value neutral" id="cntGastos">0</div></div>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h2 style="color:var(--success)">+ Ingresos</h2>
+        <div class="add-row">
+          <div class="field"><label>Descripción</label><input type="text" id="inDesc" placeholder="Ej: Venta 3 remeras" /></div>
+          <div class="add-row-inline">
+            <div class="field"><label>Categoría</label><select id="inCat"><option>Venta</option><option>Transferencia</option><option>Otro</option></select></div>
+            <div class="field"><label>Monto ($ARS)</label><input type="number" id="inMonto" placeholder="0" min="0" /></div>
           </div>
-          <div class="field">
-            <label>Monto ($ARS)</label>
-            <input type="number" id="inMonto" placeholder="0" min="0" />
-          </div>
+          <button class="btn-add btn-income" id="btnI" onclick="agregarIngreso()">+ Agregar Ingreso</button>
         </div>
-        <button class="btn-add btn-income" id="btnI" onclick="agregarIngreso()">+ Agregar Ingreso</button>
+        <div class="mini-list" id="listIngresos"><div class="empty-mini">Cargando...</div></div>
       </div>
-      <div class="mini-list" id="listIngresos"><div class="empty-mini">Cargando...</div></div>
-    </div>
 
-    <!-- GASTOS -->
-    <div class="panel">
-      <h2 style="color:var(--danger)">− Gastos</h2>
-      <div class="add-row">
-        <div class="field">
-          <label>Descripción</label>
-          <input type="text" id="gasDesc" placeholder="Ej: Etiquetas woven" />
-        </div>
-        <div class="add-row-inline">
-          <div class="field">
-            <label>Categoría</label>
-            <select id="gasCat">
-              <option>Insumos</option>
-              <option>Envios</option>
-              <option>Marketing</option>
-              <option>Plataformas</option>
-              <option>Otros</option>
-            </select>
+      <div class="panel">
+        <h2 style="color:var(--danger)">− Gastos</h2>
+        <div class="add-row">
+          <div class="field"><label>Descripción</label><input type="text" id="gasDesc" placeholder="Ej: Etiquetas woven" /></div>
+          <div class="add-row-inline">
+            <div class="field"><label>Categoría</label><select id="gasCat"><option>Insumos</option><option>Envios</option><option>Marketing</option><option>Plataformas</option><option>Otros</option></select></div>
+            <div class="field"><label>Monto ($ARS)</label><input type="number" id="gasMonto" placeholder="0" min="0" /></div>
           </div>
-          <div class="field">
-            <label>Monto ($ARS)</label>
-            <input type="number" id="gasMonto" placeholder="0" min="0" />
-          </div>
+          <button class="btn-add btn-expense" id="btnG" onclick="agregarGasto()">+ Agregar Gasto</button>
         </div>
-        <button class="btn-add btn-expense" id="btnG" onclick="agregarGasto()">+ Agregar Gasto</button>
+        <div class="mini-list" id="listGastos"><div class="empty-mini">Cargando...</div></div>
       </div>
-      <div class="mini-list" id="listGastos"><div class="empty-mini">Cargando...</div></div>
     </div>
-  </div>
 
-  <div class="panel chart-section">
-    <h2>Gastos por Categoría</h2>
-    <div class="bar-chart" id="barChart"><div style="color:var(--muted);font-size:11px;letter-spacing:0.1em;text-transform:uppercase">Sin datos</div></div>
-  </div>
-</main>
+    <div class="panel chart-section">
+      <h2>Gastos por Categoría</h2>
+      <div class="bar-chart" id="barChart"><div style="color:var(--muted);font-size:11px;letter-spacing:0.1em;text-transform:uppercase">Sin datos</div></div>
+    </div>
+  </main>
+</div>
+
+<!-- TAB: RESUMEN GENERAL -->
+<div id="tab-historial" class="tab-content">
+  <main>
+
+    <!-- TOTALES GLOBALES -->
+    <div class="summary-3" style="margin-bottom:32px">
+      <div class="card"><div class="card-label">Total Ingresos</div><div class="card-value success" id="gTotalI">$0</div></div>
+      <div class="card"><div class="card-label">Total Gastos</div><div class="card-value danger" id="gTotalG">$0</div></div>
+      <div class="card highlight"><div class="card-label">Balance Neto Total</div><div class="card-value" id="gBalance">$0</div></div>
+    </div>
+    <div class="summary-3" style="margin-bottom:40px">
+      <div class="card"><div class="card-label">Cant. Total Ingresos</div><div class="card-value neutral" id="gCntI">0</div></div>
+      <div class="card"><div class="card-label">Cant. Total Gastos</div><div class="card-value neutral" id="gCntG">0</div></div>
+      <div class="card"><div class="card-label">Meses con Actividad</div><div class="card-value gold-text" id="gMeses">0</div></div>
+    </div>
+
+    <!-- TABLA POR MES -->
+    <div class="panel hist-section" style="margin-bottom:32px">
+      <h2>Detalle por Mes</h2>
+      <table class="hist-table">
+        <thead>
+          <tr>
+            <th>Mes</th>
+            <th>Ingresos</th>
+            <th>Gastos</th>
+            <th>Balance</th>
+            <th># Ing.</th>
+            <th># Gas.</th>
+          </tr>
+        </thead>
+        <tbody id="histBody"><tr><td colspan="6" style="text-align:center;color:var(--muted);padding:30px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase">Cargando...</td></tr></tbody>
+        <tfoot id="histFoot"></tfoot>
+      </table>
+    </div>
+
+    <!-- GRAFICOS GLOBALES -->
+    <div class="two-col">
+      <div class="panel chart-section">
+        <h2>Ingresos por Mes</h2>
+        <div class="bar-chart" id="gBarI"></div>
+      </div>
+      <div class="panel chart-section">
+        <h2>Gastos por Mes</h2>
+        <div class="bar-chart" id="gBarG"></div>
+      </div>
+    </div>
+
+  </main>
+</div>
 
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
-  import { getDatabase, ref, push, remove, onValue } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js";
+  import { getDatabase, ref, push, remove, set, onValue } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js";
 
   const app = initializeApp({
     apiKey: "AIzaSyBIfJ4Zni6Ck95PiVzExGFoMoyRu-B_VGE",
@@ -239,10 +276,10 @@
   const MESES = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
   const CAT_GASTOS = ['Insumos','Envios','Marketing','Plataformas','Otros'];
 
-  let year = new Date().getFullYear();
-  let month = new Date().getMonth();
+  let year = new Date().getFullYear(), month = new Date().getMonth();
   let ingresosData = {}, gastosData = {};
   let unsubI = null, unsubG = null;
+  let allData = {}; // cache de todos los datos para historial
 
   const fmt = n => '$' + Math.round(n).toLocaleString('es-AR');
 
@@ -253,11 +290,20 @@
     setTimeout(() => t.classList.remove('show'), 2500);
   }
 
+  // ── TAB SWITCH ──
+  window.switchTab = function(tab) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById('tab-' + tab).classList.add('active');
+    event.target.classList.add('active');
+    if (tab === 'historial') renderHistorial();
+  };
+
+  // ── SUMMARY MES ──
   function updateSummary() {
-    const arrI = Object.values(ingresosData);
-    const arrG = Object.values(gastosData);
-    const totalI = arrI.reduce((s,x) => s + x.monto, 0);
-    const totalG = arrG.reduce((s,x) => s + x.monto, 0);
+    const arrI = Object.values(ingresosData), arrG = Object.values(gastosData);
+    const totalI = arrI.reduce((s,x) => s+x.monto, 0);
+    const totalG = arrG.reduce((s,x) => s+x.monto, 0);
     const bal = totalI - totalG;
     document.getElementById('sumIngresos').textContent = fmt(totalI);
     document.getElementById('sumGastos').textContent = fmt(totalG);
@@ -275,10 +321,7 @@
       ? '<div class="empty-mini">Sin ingresos este mes</div>'
       : arr.map(([id, item]) => `
           <div class="mini-item">
-            <div class="mini-item-left">
-              <div class="mini-desc">${item.desc}</div>
-              <div class="mini-cat">${item.cat}</div>
-            </div>
+            <div class="mini-item-left"><div class="mini-desc">${item.desc}</div><div class="mini-cat">${item.cat}</div></div>
             <div class="mini-amount success">${fmt(item.monto)}</div>
             <button class="btn-del" onclick="window._delI('${id}')">✕</button>
           </div>`).join('');
@@ -292,56 +335,141 @@
       ? '<div class="empty-mini">Sin gastos este mes</div>'
       : arr.map(([id, item]) => `
           <div class="mini-item">
-            <div class="mini-item-left">
-              <div class="mini-desc">${item.desc}</div>
-              <div class="mini-cat">${item.cat}</div>
-            </div>
+            <div class="mini-item-left"><div class="mini-desc">${item.desc}</div><div class="mini-cat">${item.cat}</div></div>
             <div class="mini-amount danger">${fmt(item.monto)}</div>
             <button class="btn-del" onclick="window._delG('${id}')">✕</button>
           </div>`).join('');
 
-    // Bar chart
     const catTotals = {};
     CAT_GASTOS.forEach(c => catTotals[c] = 0);
     Object.values(gastosData).forEach(g => { catTotals[g.cat] = (catTotals[g.cat]||0) + g.monto; });
     const max = Math.max(...Object.values(catTotals), 1);
     const active = CAT_GASTOS.filter(c => catTotals[c] > 0);
-    const barChart = document.getElementById('barChart');
-    barChart.innerHTML = active.length === 0
+    document.getElementById('barChart').innerHTML = active.length === 0
       ? '<div style="color:var(--muted);font-size:11px;letter-spacing:0.1em;text-transform:uppercase">Sin datos</div>'
       : active.map(c => `
           <div class="bar-row">
             <div class="bar-label">${c}</div>
-            <div class="bar-track"><div class="bar-fill" style="width:${(catTotals[c]/max*100).toFixed(1)}%"></div></div>
-            <div class="bar-amount">${fmt(catTotals[c])}</div>
+            <div class="bar-track"><div class="bar-fill-danger" style="width:${(catTotals[c]/max*100).toFixed(1)}%"></div></div>
+            <div class="bar-amount-danger">${fmt(catTotals[c])}</div>
           </div>`).join('');
 
     updateSummary();
   }
 
+  // ── HISTORIAL GLOBAL ──
+  function renderHistorial() {
+    const data = allData;
+    // Recopilar todos los años y meses
+    const mesesConData = [];
+    Object.keys(data).forEach(y => {
+      if (y === '_seeded') return;
+      Object.keys(data[y] || {}).forEach(m => {
+        const mes = data[y][m];
+        if (!mes || m === '_seeded') return;
+        const arrI = Object.values(mes.ingresos || {});
+        const arrG = Object.values(mes.gastos || {});
+        if (arrI.length === 0 && arrG.length === 0) return;
+        const totalI = arrI.reduce((s,x) => s+x.monto, 0);
+        const totalG = arrG.reduce((s,x) => s+x.monto, 0);
+        mesesConData.push({ year: parseInt(y), month: parseInt(m), totalI, totalG, cntI: arrI.length, cntG: arrG.length });
+      });
+    });
+
+    // Ordenar cronológicamente
+    mesesConData.sort((a,b) => a.year !== b.year ? a.year - b.year : a.month - b.month);
+
+    // Totales globales
+    const gTotalI = mesesConData.reduce((s,m) => s+m.totalI, 0);
+    const gTotalG = mesesConData.reduce((s,m) => s+m.totalG, 0);
+    const gBal = gTotalI - gTotalG;
+    const gCntI = mesesConData.reduce((s,m) => s+m.cntI, 0);
+    const gCntG = mesesConData.reduce((s,m) => s+m.cntG, 0);
+
+    document.getElementById('gTotalI').textContent = fmt(gTotalI);
+    document.getElementById('gTotalG').textContent = fmt(gTotalG);
+    document.getElementById('gCntI').textContent = gCntI;
+    document.getElementById('gCntG').textContent = gCntG;
+    document.getElementById('gMeses').textContent = mesesConData.length;
+    const gBalEl = document.getElementById('gBalance');
+    gBalEl.textContent = (gBal < 0 ? '-' : '') + fmt(Math.abs(gBal));
+    gBalEl.className = 'card-value ' + (gBal >= 0 ? 'success' : 'danger');
+
+    // Tabla
+    if (mesesConData.length === 0) {
+      document.getElementById('histBody').innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:30px;font-size:11px;letter-spacing:0.1em;text-transform:uppercase">Sin datos aún</td></tr>';
+      document.getElementById('histFoot').innerHTML = '';
+    } else {
+      document.getElementById('histBody').innerHTML = mesesConData.map(m => {
+        const bal = m.totalI - m.totalG;
+        return `<tr>
+          <td class="month-name">${MESES[m.month]} ${m.year}</td>
+          <td class="success">${fmt(m.totalI)}</td>
+          <td class="danger">${fmt(m.totalG)}</td>
+          <td class="${bal >= 0 ? 'balance-pos' : 'balance-neg'}">${(bal < 0 ? '-' : '') + fmt(Math.abs(bal))}</td>
+          <td class="neutral">${m.cntI}</td>
+          <td class="neutral">${m.cntG}</td>
+        </tr>`;
+      }).join('');
+
+      document.getElementById('histFoot').innerHTML = `<tr>
+        <td style="color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;font-size:10px">TOTAL</td>
+        <td class="success">${fmt(gTotalI)}</td>
+        <td class="danger">${fmt(gTotalG)}</td>
+        <td class="${gBal >= 0 ? 'balance-pos' : 'balance-neg'}">${(gBal < 0 ? '-' : '') + fmt(Math.abs(gBal))}</td>
+        <td class="neutral">${gCntI}</td>
+        <td class="neutral">${gCntG}</td>
+      </tr>`;
+    }
+
+    // Barras por mes
+    const maxI = Math.max(...mesesConData.map(m => m.totalI), 1);
+    const maxG = Math.max(...mesesConData.map(m => m.totalG), 1);
+    document.getElementById('gBarI').innerHTML = mesesConData.length === 0
+      ? '<div style="color:var(--muted);font-size:11px;letter-spacing:0.1em;text-transform:uppercase">Sin datos</div>'
+      : mesesConData.map(m => `
+          <div class="bar-row">
+            <div class="bar-label">${MESES[m.month].slice(0,3)} ${m.year}</div>
+            <div class="bar-track"><div class="bar-fill-success" style="width:${(m.totalI/maxI*100).toFixed(1)}%"></div></div>
+            <div class="bar-amount-success">${fmt(m.totalI)}</div>
+          </div>`).join('');
+
+    document.getElementById('gBarG').innerHTML = mesesConData.length === 0
+      ? '<div style="color:var(--muted);font-size:11px;letter-spacing:0.1em;text-transform:uppercase">Sin datos</div>'
+      : mesesConData.map(m => `
+          <div class="bar-row">
+            <div class="bar-label">${MESES[m.month].slice(0,3)} ${m.year}</div>
+            <div class="bar-track"><div class="bar-fill-danger" style="width:${(m.totalG/maxG*100).toFixed(1)}%"></div></div>
+            <div class="bar-amount-danger">${fmt(m.totalG)}</div>
+          </div>`).join('');
+  }
+
+  // ── SUBSCRIBE ──
   function subscribe() {
     document.getElementById('monthLabel').textContent = `${MESES[month]} ${year}`;
     ingresosData = {}; gastosData = {};
     renderIngresos(); renderGastos();
-
     if (unsubI) unsubI();
     if (unsubG) unsubG();
 
-    const pathI = ref(db, `finanzas/${year}/${month}/ingresos`);
-    const pathG = ref(db, `finanzas/${year}/${month}/gastos`);
-
-    unsubI = onValue(pathI, snap => {
+    unsubI = onValue(ref(db, `finanzas/${year}/${month}/ingresos`), snap => {
       ingresosData = snap.val() || {};
       renderIngresos();
       document.getElementById('loader').style.display = 'none';
     });
-
-    unsubG = onValue(pathG, snap => {
+    unsubG = onValue(ref(db, `finanzas/${year}/${month}/gastos`), snap => {
       gastosData = snap.val() || {};
       renderGastos();
       document.getElementById('loader').style.display = 'none';
     });
   }
+
+  // Escucha toda la data para el historial
+  onValue(ref(db, 'finanzas'), snap => {
+    allData = snap.val() || {};
+    document.getElementById('loader').style.display = 'none';
+    if (document.getElementById('tab-historial').classList.contains('active')) renderHistorial();
+  });
 
   window.changeMonth = function(dir) {
     month += dir;
@@ -355,8 +483,7 @@
     const cat = document.getElementById('inCat').value;
     const monto = parseFloat(document.getElementById('inMonto').value);
     if (!desc || isNaN(monto) || monto <= 0) { document.getElementById('inDesc').focus(); return; }
-    const btn = document.getElementById('btnI');
-    btn.disabled = true;
+    const btn = document.getElementById('btnI'); btn.disabled = true;
     try {
       await push(ref(db, `finanzas/${year}/${month}/ingresos`), { desc, cat, monto });
       document.getElementById('inDesc').value = '';
@@ -371,8 +498,7 @@
     const cat = document.getElementById('gasCat').value;
     const monto = parseFloat(document.getElementById('gasMonto').value);
     if (!desc || isNaN(monto) || monto <= 0) { document.getElementById('gasDesc').focus(); return; }
-    const btn = document.getElementById('btnG');
-    btn.disabled = true;
+    const btn = document.getElementById('btnG'); btn.disabled = true;
     try {
       await push(ref(db, `finanzas/${year}/${month}/gastos`), { desc, cat, monto });
       document.getElementById('gasDesc').value = '';
@@ -386,18 +512,16 @@
     try { await remove(ref(db, `finanzas/${year}/${month}/ingresos/${id}`)); toast('Eliminado'); }
     catch(e) { toast('Error al eliminar'); }
   };
-
   window._delG = async function(id) {
     try { await remove(ref(db, `finanzas/${year}/${month}/gastos/${id}`)); toast('Eliminado'); }
     catch(e) { toast('Error al eliminar'); }
   };
 
-  // ── SEED: carga los datos históricos de junio 2026 una sola vez ──
+  // ── SEED junio 2026 ──
   async function seedJunio2026() {
     const flagRef = ref(db, 'finanzas/2026/5/_seeded');
     const snap = await new Promise(res => onValue(flagRef, res, { onlyOnce: true }));
-    if (snap.val()) return; // ya fue cargado
-
+    if (snap.val()) return;
     const ingresos = [
       { desc: 'Venta de joggin marron', cat: 'Venta', monto: 40000 },
       { desc: 'Venta jean oxide', cat: 'Venta', monto: 80000 },
@@ -411,7 +535,6 @@
       { desc: 'Buzo negro tobi talle XL', cat: 'Venta', monto: 45000 },
       { desc: 'Buzo talle M negro mati', cat: 'Venta', monto: 50000 },
     ];
-
     const gastos = [
       { desc: 'Pantalon oxide talle S benicio', cat: 'Insumos', monto: 29000 },
       { desc: 'Buzo boxi negro XL', cat: 'Insumos', monto: 29000 },
@@ -436,8 +559,6 @@
       { desc: 'Campera Verde S', cat: 'Insumos', monto: 33000 },
       { desc: 'Joggin Baggy Bordo S', cat: 'Insumos', monto: 24000 },
     ];
-
-    const { set } = await import("https://www.gstatic.com/firebasejs/11.0.0/firebase-database.js");
     for (const item of ingresos) await push(ref(db, 'finanzas/2026/5/ingresos'), item);
     for (const item of gastos) await push(ref(db, 'finanzas/2026/5/gastos'), item);
     await set(flagRef, true);
